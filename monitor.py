@@ -242,13 +242,23 @@ def main() -> None:
         old           = state.get(name, {})
         old_indicator = old.get("indicator", "")
 
-        label   = STATUS_JP.get(indicator, indicator)
-        changed = (old_indicator != "" and old_indicator != indicator)
+        is_first_check = old_indicator == ""
+        status_changed = not is_first_check and old_indicator != indicator
+        already_broken = is_first_check and indicator != "none"
 
-        print(f"    → {label}" + ("  ★ 変化あり！" if changed else ""))
+        label  = STATUS_JP.get(indicator, indicator)
+        reason = ""
+        if status_changed:
+            reason = "  ★ 変化あり！"
+        elif already_broken:
+            reason = "  ★ 初回チェック時すでに障害中"
 
-        # ステータスが変化したときのみ通知 (初回チェックは除外)
-        if changed:
+        print(f"    → {label}{reason}")
+
+        # 通知条件:
+        #   - 通常時: 前回からステータスが変化した
+        #   - 初回時: すでに障害中 (none 以外)
+        if status_changed or already_broken:
             embeds.append(build_embed(name, info, old_indicator, data))
 
         new_state[name] = {
