@@ -38,6 +38,11 @@ AI_SERVICES: dict[str, dict] = {
         "page":  "https://status.openai.com",
         "emoji": "⚫",
     },
+    "Google (Gemini)": {
+        "api":   "https://status.cloud.google.com/incidents.json",
+        "page":  "https://status.cloud.google.com",
+        "emoji": "🟤",
+    },
     "Mistral AI": {
         "api":   "https://mistralstatus.com/api/v2/summary.json",
         "page":  "https://mistralstatus.com",
