@@ -1,10 +1,10 @@
 name: AI Status Monitor
 
 on:
-  schedule:
+  # schedule:
     # UTC で 5 分ごとに実行 (GitHub Actions の最短間隔)
     # 日本時間 = UTC+9 なので、JST 9:00〜は UTC 0:00〜
-    - cron: '*/5 * * * *'
+    # - cron: '*/5 * * * *'
   workflow_dispatch: # GitHub 画面から手動実行ボタンを有効化
 
 jobs:
