@@ -314,8 +314,12 @@ def send_discord(embeds: list[dict]) -> None:
             r = requests.post(DISCORD_WEBHOOK_URL, json=payload, timeout=10)
             r.raise_for_status()
             print(f"  📨 Discord に {len(chunk)} 件送信しました")
+        except requests.HTTPError as e:
+            # 例外メッセージには Webhook の URL が入るため、ステータスコードだけ出す
+            print(f"  ❌ Discord 送信エラー: HTTP {e.response.status_code}")
         except Exception as e:
-            print(f"  ❌ Discord 送信エラー: {e}")
+            # 接続エラーなどのメッセージにも URL の一部が入るため、種類だけ出す
+            print(f"  ❌ Discord 送信エラー: {type(e).__name__}")
         time.sleep(0.5)
 
 

@@ -17,6 +17,8 @@ jobs:
       # ── リポジトリをチェックアウト ───────────────────────
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       # ── Python セットアップ ──────────────────────────────
       - name: Set up Python 3.13
