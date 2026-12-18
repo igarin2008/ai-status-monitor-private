@@ -22,7 +22,7 @@ jobs:
 
       # ── Python セットアップ ──────────────────────────────
       - name: Set up Python 3.13
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.13'
 
@@ -33,7 +33,7 @@ jobs:
       # キーに run_id を含めることで毎回必ず新しいキャッシュを作成しつつ、
       # restore-keys で最新の既存キャッシュを復元する
       - name: Restore status state cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ai_status_state.json
           key: ai-status-state-${{ github.run_id }}
